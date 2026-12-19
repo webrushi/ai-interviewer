@@ -8,3 +8,7 @@ httpx==0.28.1
 PyMuPDF==1.25.2
 pytest==8.3.4
 python-dotenv==1.0.1
+livekit-agents==1.9.3
+livekit-plugins-bey==1.9.3
+livekit-plugins-groq==1.9.3
+groq==1.7.0
