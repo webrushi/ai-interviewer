@@ -7,3 +7,4 @@ venv/
 uploads/
 *.py[cod]
 *.wav
+neon_url.txt
