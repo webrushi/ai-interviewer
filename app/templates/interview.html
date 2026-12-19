@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Interview Session — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="session-shell" data-interview-id="{{ interview_id }}">
+  <aside class="session-sidebar">
+    <p class="eyebrow">SESSION FLOW</p>
+    <ol class="step-list">
+      <li class="active" data-step="resume"><span>1</span><div><strong>Resume</strong><small>Upload PDF</small></div></li>
+      <li data-step="profile"><span>2</span><div><strong>Review</strong><small>Confirm profile</small></div></li>
+      <li data-step="mode"><span>3</span><div><strong>Mode</strong><small>Choose format</small></div></li>
+      <li data-step="interview"><span>4</span><div><strong>Interview</strong><small>Answer questions</small></div></li>
+      <li data-step="report"><span>5</span><div><strong>Report</strong><small>Review feedback</small></div></li>
+    </ol>
+  </aside>
+
+  <section class="session-content">
+    <div id="session-error" class="alert hidden" role="alert"></div>
+
+    <section class="flow-panel" id="resume-panel">
+      <p class="eyebrow">STEP 1 OF 5</p>
+      <h1>Upload your resume</h1>
+      <p>We use it only to tailor the questions and feedback for this practice session.</p>
+      <label class="upload-zone" id="upload-zone">
+        <input type="file" id="resume-file" accept=".pdf,application/pdf">
+        <span class="upload-icon">PDF</span>
+        <strong id="upload-label">Choose a PDF resume</strong>
+        <small>PDF only · Maximum 5 MB</small>
+      </label>
+      <button class="primary-button" id="upload-button" disabled>Extract resume</button>
+    </section>
+
+    <section class="flow-panel hidden" id="profile-panel">
+      <p class="eyebrow">STEP 2 OF 5</p>
+      <h1>Review extracted profile</h1>
+      <p>These details guide your interview. Correct anything that is wrong before continuing.</p>
+      <div id="profile-fields" class="profile-grid"></div>
+      <button class="primary-button" id="confirm-profile">Confirm and continue</button>
+    </section>
+
+    <section class="flow-panel hidden" id="mode-panel">
+      <p class="eyebrow">STEP 3 OF 5</p>
+      <h1>Choose interview mode</h1>
+      <div class="mode-grid">
+        <button class="mode-card selected" data-mode="text">
+          <span class="mode-icon">Aa</span>
+          <strong>Text interview</strong>
+          <small>Type answers in a guided chat. No camera or microphone needed.</small>
+          <b>Recommended</b>
+        </button>
+        <button class="mode-card" data-mode="video">
+          <span class="mode-icon">◎</span>
+          <strong>Video interview</strong>
+          <small>Use a provider-backed avatar if your environment has it configured.</small>
+          <b>Provider required</b>
+        </button>
+      </div>
+      <button class="primary-button" id="start-session">Start interview</button>
+    </section>
+
+    <section class="flow-panel chat-panel hidden" id="interview-panel">
+      <div class="chat-header">
+        <div><p class="eyebrow">LIVE PRACTICE</p><h1>Interview room</h1></div>
+        <div class="progress-wrap"><span id="progress-label">Question 1</span><div class="progress-track"><span id="progress-bar"></span></div></div>
+      </div>
+
+<div id="video-interview-ui" class="hidden">
+  <div class="video-layout">
+    <div class="video-card">
+      <h3>AI Interviewer</h3>
+      <div id="remote-video" class="video-screen">
+        <p>Waiting for AI interviewer...</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <h3>Your Camera</h3>
+      <div id="local-video" class="video-screen">
+        <p>Camera preview will appear here.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-controls">
+    <button type="button" id="toggle-mic" class="primary-button">
+      Mute microphone
+    </button>
+    <button type="button" id="toggle-camera" class="primary-button">
+      Turn camera off
+    </button>
+    <button type="button" id="disconnect-video" class="text-button">
+      Disconnect video
+    </button>
+  </div>
+
+  <p id="video-status" role="status">Not connected</p>
+</div>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+      <form id="answer-form" class="answer-form">
+        <label for="answer-input" class="sr-only">Your answer</label>
+        <textarea id="answer-input" maxlength="10000" required placeholder="Type your answer..."></textarea>
+        <button class="send-button" type="submit" aria-label="Submit answer">→</button>
+      </form>
+      <button class="text-button" id="end-interview">End interview</button>
+    </section>
+
+    <section class="flow-panel hidden" id="report-panel">
+      <div id="report-content"></div>
+    </section>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<script src="/static/app.js"></script>
+<script>
+  setupInterview();
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Interview Coach{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AI Interview Coach home">
+      <span class="brand-mark">AI</span>
+      <span>Interview Coach</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="/#history">History</a>
+      <a class="nav-button" href="/#start">Start interview</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <span>Practice feedback, not a hiring decision.</span>
+  </footer>
+</body>
+</html>

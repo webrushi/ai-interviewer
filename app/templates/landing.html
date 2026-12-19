@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" id="start">
+  <div class="hero-copy">
+    <p class="eyebrow">ROLE-SPECIFIC PRACTICE</p>
+    <h1>Interview with confidence.<br><span>Prepare with evidence.</span></h1>
+    <p class="hero-text">Turn your resume into a focused interview plan, practice real questions, and get clear, actionable feedback.</p>
+    <div class="feature-row" aria-label="Product features">
+      <span>Resume-aware</span>
+      <span>Role-focused</span>
+      <span>Instant feedback</span>
+    </div>
+  </div>
+
+  <form class="start-card" id="start-form">
+    <div>
+      <p class="eyebrow">NEW PRACTICE SESSION</p>
+      <h2>Tell us about you</h2>
+    </div>
+    <label>
+      Candidate name
+      <input name="candidate_name" required maxlength="120" autocomplete="name" placeholder="Enter your name">
+    </label>
+    <label>
+      Target role
+      <input name="target_role" required maxlength="160" placeholder="e.g. Python Developer">
+    </label>
+    <div id="start-error" class="alert hidden" role="alert"></div>
+    <button class="primary-button" type="submit">Create interview <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+
+<section class="trust-strip" aria-label="How it works">
+  <article><strong>01</strong><div><h3>Share your resume</h3><p>Upload a PDF and review what we understood.</p></div></article>
+  <article><strong>02</strong><div><h3>Practice the role</h3><p>Answer a tailored mix of technical and behavioral questions.</p></div></article>
+  <article><strong>03</strong><div><h3>Improve clearly</h3><p>Receive scores, evidence, and a focused practice plan.</p></div></article>
+</section>
+
+<section class="history-section" id="history">
+  <div class="section-heading">
+    <div><p class="eyebrow">YOUR SESSIONS</p><h2>Recent interviews</h2></div>
+  </div>
+  <div id="history-list" class="history-list">Loading sessions...</div>
+</section>
+<script src="/static/app.js"></script>
+<script>
+  setupLanding();
+</script>
+{% endblock %}
