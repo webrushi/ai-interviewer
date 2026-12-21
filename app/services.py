@@ -145,62 +145,42 @@ def parse_json_object(content: str) -> dict[str, Any]:
 # --------------------------------------------------
 
 def extract_pdf_text(path: Path) -> str:
-
-    """Extract text normally, then use OCR for scanned PDFs."""
-
     with fitz.open(path) as document:
-
         if document.is_encrypted:
-            raise ValueError(
-                "Encrypted PDFs are not supported."
-            )
+            raise ValueError("Encrypted PDFs are not supported.")
 
-        text = "\n".join(
-            page.get_text("text")
-            for page in document
-        )
+        pages = []
 
-        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        for page in document:
+            page_text = page.get_text("text").strip()
 
-        if not text:
+            # If the PDF is scanned, use OCR to read the page image.
+            if not page_text:
+                try:
+                    textpage = page.get_textpage_ocr(
+                        language="eng",
+                        dpi=200,
+                        full=True
+                    )
+                    page_text = page.get_text(
+                        "text",
+                        textpage=textpage
+                    ).strip()
+                except Exception as exc:
+                    raise RuntimeError(
+                        "OCR could not read this PDF. Please try a clearer PDF."
+                    ) from exc
 
-            ocr_pages = []
+            pages.append(page_text)
 
-            for page in document:
+        text = "\n".join(pages)
 
-                pixmap = page.get_pixmap(
-                    matrix=fitz.Matrix(2, 2),
-                    alpha=False,
-                )
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
 
-                image_bytes = pixmap.tobytes("png")
-                image = Image.open(
-                    io.BytesIO(image_bytes)
-                )
+    if not text:
+        raise ValueError("This PDF contains no readable text.")
 
-                page_text = pytesseract.image_to_string(
-                    image,
-                    config="--psm 3",
-                )
-
-                if page_text.strip():
-                    ocr_pages.append(page_text.strip())
-
-                if sum(
-                    len(item) for item in ocr_pages
-                ) >= MAX_RESUME_TEXT_CHARS:
-                    break
-
-            text = "\n".join(ocr_pages)
-            text = re.sub(r"\n{3,}", "\n\n", text).strip()
-
-        if not text:
-            raise ValueError(
-                "No readable text was found in this PDF. "
-                "Please upload a clearer PDF."
-            )
-
-        return text[:MAX_RESUME_TEXT_CHARS]
+    return text[:MAX_RESUME_TEXT_CHARS]
 
 
 def validate_pdf_header(path: Path) -> None:
