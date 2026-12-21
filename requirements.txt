@@ -13,3 +13,5 @@ livekit-plugins-bey==1.9.3
 livekit-plugins-groq==1.9.3
 groq==1.7.0
 psycopg[binary]==3.3.10
+
+pytesseract==0.3.13
